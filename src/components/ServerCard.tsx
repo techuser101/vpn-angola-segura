@@ -1,4 +1,4 @@
-import { Signal, SignalHigh, SignalLow, SignalMedium } from "lucide-react";
+import { SignalHigh, SignalLow, SignalMedium } from "lucide-react";
 
 interface ServerCardProps {
   name: string;
@@ -6,6 +6,7 @@ interface ServerCardProps {
   speed: "fast" | "medium" | "slow";
   premium?: boolean;
   selected?: boolean;
+  latency?: number;
   onClick: () => void;
 }
 
@@ -15,7 +16,7 @@ const speedConfig = {
   slow: { icon: SignalLow, label: "Lento", color: "text-muted-foreground" },
 };
 
-export function ServerCard({ name, flag, speed, premium, selected, onClick }: ServerCardProps) {
+export function ServerCard({ name, flag, speed, premium, selected, latency, onClick }: ServerCardProps) {
   const { icon: SpeedIcon, label, color } = speedConfig[speed];
 
   return (
@@ -37,9 +38,14 @@ export function ServerCard({ name, flag, speed, premium, selected, onClick }: Se
             <span className="text-[10px] font-semibold bg-accent/20 text-accent px-1.5 py-0.5 rounded">PRO</span>
           )}
         </div>
-        <div className={`flex items-center gap-1 text-xs ${color}`}>
-          <SpeedIcon className="h-3 w-3" />
-          <span>{label}</span>
+        <div className="flex items-center gap-3">
+          <div className={`flex items-center gap-1 text-xs ${color}`}>
+            <SpeedIcon className="h-3 w-3" />
+            <span>{label}</span>
+          </div>
+          {latency !== undefined && (
+            <span className="text-xs text-muted-foreground">{latency}ms</span>
+          )}
         </div>
       </div>
     </button>

@@ -1,4 +1,4 @@
-import { LayoutDashboard, Globe, User, CreditCard, HelpCircle, LogOut } from "lucide-react";
+import { LayoutDashboard, Globe, User, CreditCard, HelpCircle, LogOut, Shield, Eye } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
@@ -17,6 +17,8 @@ import {
 
 const items = [
   { title: "Dashboard", url: "/", icon: LayoutDashboard },
+  { title: "Como Funciona", url: "/how-vpn-works", icon: Shield },
+  { title: "Privacidade", url: "/privacy-simulation", icon: Eye },
   { title: "Servidores", url: "/servers", icon: Globe },
   { title: "Conta", url: "/account", icon: User },
   { title: "Assinatura", url: "/subscription", icon: CreditCard },
