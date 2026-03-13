@@ -9,6 +9,8 @@ import Servers from "./pages/Servers";
 import Account from "./pages/Account";
 import Subscription from "./pages/Subscription";
 import Support from "./pages/Support";
+import HowVpnWorks from "./pages/HowVpnWorks";
+import PrivacySimulation from "./pages/PrivacySimulation";
 import Auth from "./pages/Auth";
 import ResetPassword from "./pages/ResetPassword";
 import NotFound from "./pages/NotFound";
@@ -40,6 +42,8 @@ const App = () => (
             <Route path="/auth" element={<PublicRoute><Auth /></PublicRoute>} />
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+            <Route path="/how-vpn-works" element={<ProtectedRoute><HowVpnWorks /></ProtectedRoute>} />
+            <Route path="/privacy-simulation" element={<ProtectedRoute><PrivacySimulation /></ProtectedRoute>} />
             <Route path="/servers" element={<ProtectedRoute><Servers /></ProtectedRoute>} />
             <Route path="/account" element={<ProtectedRoute><Account /></ProtectedRoute>} />
             <Route path="/subscription" element={<ProtectedRoute><Subscription /></ProtectedRoute>} />
